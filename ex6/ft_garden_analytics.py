@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 class Plant:
-    def __init__(self, name: str, starting_height: float,
-                 starting_age: int) -> None:
+    def __init__(self, name: str, starting_height: float, starting_age: int) -> None:
         self._name = name
         self._height = float(starting_height)
         self._age = starting_age
@@ -15,7 +14,8 @@ class Plant:
 
         def display(self) -> None:
             print(
-                f"Stats: {self.grow_count} grow, {self.age_count} age, {self.show_count} show")
+                f"Stats: {self.grow_count} grow, {self.age_count} age, {self.show_count} show"
+            )
 
     def show(self) -> None:
         print(f"{self._name.capitalize()}: ", end="")
@@ -61,7 +61,7 @@ class Plant:
             print(f"Is {age} days more than a year? -> {False}")
 
     @classmethod
-    def create_anonymus(cls) -> 'Plant':
+    def create_anonymus(cls) -> "Plant":
         return cls(name="Unkown plant", starting_height=0.0, starting_age=0)
 
 
@@ -106,7 +106,8 @@ class Tree(Plant):
         if self.is_produce_shade:
             print(f"[asking the {self._name} to produce shade]")
             print(
-                f"Tree {self._name} now produce a shade of {self._height}cm long and {self.trunk_diameter}cm wide")
+                f"Tree {self._name} now produce a shade of {self._height}cm long and {self.trunk_diameter}cm wide"
+            )
             self.stats.shade_count += 1
 
     def show(self) -> None:
@@ -115,7 +116,14 @@ class Tree(Plant):
 
 
 class Vegetable(Plant):
-    def __init__(self, name, starting_height, starting_age, harvest_season: str, nutritional_value: int):
+    def __init__(
+        self,
+        name,
+        starting_height,
+        starting_age,
+        harvest_season: str,
+        nutritional_value: int,
+    ):
         super().__init__(name, starting_height, starting_age)
         self.harvest_season = harvest_season
         self.nutritional_value = nutritional_value
@@ -160,7 +168,9 @@ def statistics(plant: Plant) -> None:
     plant.stats.display()
 
 
-def writer(flower: Flower, tree: Tree, vegetable: Vegetable, seed: Seed, anonymous: Plant):
+def writer(
+    flower: Flower, tree: Tree, vegetable: Vegetable, seed: Seed, anonymous: Plant
+):
     print("=== Garden statistic ===")
     print("=== Check year-old")
     Plant.is_older_than_a_year(30)
@@ -196,14 +206,21 @@ def writer(flower: Flower, tree: Tree, vegetable: Vegetable, seed: Seed, anonymo
     statistics(anonymous)
 
 
-if __name__ == "__main__":
-    flower = Flower(name="Rose", starting_height=15,
-                    starting_age=10, color="red")
-    tree = Tree(name="Oak", starting_height=200,
-                starting_age=365, trunk_diameter=5)
-    vegetable = Vegetable(name="Tomato", starting_height=5,
-                          starting_age=10, harvest_season="April", nutritional_value=0)
+def main() -> None:
+    flower = Flower(name="Rose", starting_height=15, starting_age=10, color="red")
+    tree = Tree(name="Oak", starting_height=200, starting_age=365, trunk_diameter=5)
+    vegetable = Vegetable(
+        name="Tomato",
+        starting_height=5,
+        starting_age=10,
+        harvest_season="April",
+        nutritional_value=0,
+    )
     seed = Seed("Sunflower", 80, 45, "yellow")
     anonymous = Plant.create_anonymus()
-    writer(flower=flower, tree=tree, vegetable=vegetable,
-           seed=seed, anonymous=anonymous)
+    writer(
+        flower=flower, tree=tree, vegetable=vegetable, seed=seed, anonymous=anonymous
+    )
+
+if __name__ == "__main__":
+    main()
