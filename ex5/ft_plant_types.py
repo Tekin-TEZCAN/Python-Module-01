@@ -1,4 +1,16 @@
 #!/usr/bin/env python3
+# *************************************************************************** #
+#                                                                             #
+#                                                         :::      ::::::::   #
+#   ft_plant_types.py                                   :+:      :+:    :+:   #
+#                                                     +:+ +:+         +:+     #
+#   By: ttezcan <ttezcan@student.42istanbul.com.tr> +#+  +:+       +#+        #
+#                                                 +#+#+#+#+#+   +#+           #
+#   Created: 2026/06/24 22:24:30 by ttezcan            #+#    #+#             #
+#   Updated: 2026/06/24 22:28:48 by ttezcan           ###   ########.fr       #
+#                                                                             #
+# *************************************************************************** #
+
 class Plant:
     def __init__(self, name: str, starting_height: float,
                  starting_age: int) -> None:
@@ -61,7 +73,8 @@ class Flower(Plant):
 
 
 class Tree(Plant):
-    def __init__(self, name, starting_height, starting_age, trunk_diameter: float):
+    def __init__(self, name, starting_height, starting_age,
+                 trunk_diameter: float):
         super().__init__(name, starting_height, starting_age)
         self.trunk_diameter = trunk_diameter
         self.is_produce_shade = False
@@ -71,7 +84,8 @@ class Tree(Plant):
         if self.is_produce_shade:
             print(f"[asking the {self._name} to produce shade]")
             print(
-                f"Tree {self._name} now produce a shade of {self._height} long and {self.trunk_diameter}cm wide")
+                f"Tree {self._name} now produce a shade of {self._height}"
+                f" long and {self.trunk_diameter}cm wide")
 
     def show(self) -> None:
         super().show()
@@ -79,7 +93,8 @@ class Tree(Plant):
 
 
 class Vegetable(Plant):
-    def __init__(self, name, starting_height, starting_age, harvest_season: str, nutritional_value: int):
+    def __init__(self, name, starting_height, starting_age,
+                 harvest_season: str, nutritional_value: int):
         super().__init__(name, starting_height, starting_age)
         self.harvest_season = harvest_season
         self.nutritional_value = nutritional_value
@@ -126,5 +141,6 @@ if __name__ == "__main__":
     tree = Tree(name="Oak", starting_height=200,
                 starting_age=365, trunk_diameter=5)
     vegetable = Vegetable(name="Tomato", starting_height=5,
-                          starting_age=10, harvest_season="April", nutritional_value=0)
+                          starting_age=10, harvest_season="April",
+                          nutritional_value=0)
     writer(flower=flower, tree=tree, vegetable=vegetable)

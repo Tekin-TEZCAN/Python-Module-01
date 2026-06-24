@@ -1,4 +1,16 @@
 #!/usr/bin/env python3
+# *************************************************************************** #
+#                                                                             #
+#                                                         :::      ::::::::   #
+#   ft_garden_data.py                                   :+:      :+:    :+:   #
+#                                                     +:+ +:+         +:+     #
+#   By: ttezcan <ttezcan@student.42istanbul.com.tr> +#+  +:+       +#+        #
+#                                                 +#+#+#+#+#+   +#+           #
+#   Created: 2026/06/24 22:24:04 by ttezcan            #+#    #+#             #
+#   Updated: 2026/06/24 22:24:09 by ttezcan           ###   ########.fr       #
+#                                                                             #
+# *************************************************************************** #
+
 class Plant:
     def __init__(self, name: str, height: int, age: int) -> None:
         self.name = name

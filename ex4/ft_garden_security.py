@@ -1,4 +1,16 @@
 #!/usr/bin/env python3
+# *************************************************************************** #
+#                                                                             #
+#                                                         :::      ::::::::   #
+#   ft_garden_security.py                               :+:      :+:    :+:   #
+#                                                     +:+ +:+         +:+     #
+#   By: ttezcan <ttezcan@student.42istanbul.com.tr> +#+  +:+       +#+        #
+#                                                 +#+#+#+#+#+   +#+           #
+#   Created: 2026/06/24 22:24:25 by ttezcan            #+#    #+#             #
+#   Updated: 2026/06/24 22:24:27 by ttezcan           ###   ########.fr       #
+#                                                                             #
+# *************************************************************************** #
+
 class Plant:
     def __init__(self, name: str, starting_height: float,
                  starting_age: int) -> None:

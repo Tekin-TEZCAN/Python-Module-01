@@ -1,4 +1,16 @@
 #!/usr/bin/env python3
+# *************************************************************************** #
+#                                                                             #
+#                                                         :::      ::::::::   #
+#   ft_plant_factory.py                                 :+:      :+:    :+:   #
+#                                                     +:+ +:+         +:+     #
+#   By: ttezcan <ttezcan@student.42istanbul.com.tr> +#+  +:+       +#+        #
+#                                                 +#+#+#+#+#+   +#+           #
+#   Created: 2026/06/24 22:24:20 by ttezcan            #+#    #+#             #
+#   Updated: 2026/06/24 22:24:24 by ttezcan           ###   ########.fr       #
+#                                                                             #
+# *************************************************************************** #
+
 class Plant:
     def __init__(self, name: str, starting_height: float,
                  starting_age: int) -> None:

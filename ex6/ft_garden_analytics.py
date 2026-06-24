@@ -1,20 +1,36 @@
 #!/usr/bin/env python3
+# *************************************************************************** #
+#                                                                             #
+#                                                         :::      ::::::::   #
+#   ft_garden_analytics.py                              :+:      :+:    :+:   #
+#                                                     +:+ +:+         +:+     #
+#   By: ttezcan <ttezcan@student.42istanbul.com.tr> +#+  +:+       +#+        #
+#                                                 +#+#+#+#+#+   +#+           #
+#   Created: 2026/06/24 22:24:35 by ttezcan            #+#    #+#             #
+#   Updated: 2026/06/24 22:31:39 by ttezcan           ###   ########.fr       #
+#                                                                             #
+# *************************************************************************** #
+
 class Plant:
-    def __init__(self, name: str, starting_height: float, starting_age: int) -> None:
+    def __init__(self, name: str, starting_height: float,
+                 starting_age: int) -> None:
         self._name = name
         self._height = float(starting_height)
         self._age = starting_age
         self.stats = self.Stats()
 
     class Stats:
-        def __init__(self):
+        def __init__(self) -> None:
             self.grow_count = 0
             self.age_count = 0
             self.show_count = 0
+            self.shade_count = 0
 
         def display(self) -> None:
             print(
-                f"Stats: {self.grow_count} grow, {self.age_count} age, {self.show_count} show"
+                f"Stats: {self.grow_count} grow,"
+                f" {self.age_count} age,"
+                f" {self.show_count} show"
             )
 
     def show(self) -> None:
@@ -54,7 +70,7 @@ class Plant:
         return self._age
 
     @staticmethod
-    def is_older_than_a_year(age) -> bool:
+    def is_older_than_a_year(age: int) -> None:
         if age > 365:
             print(f"Is {age} days more than a year? -> {True}")
         elif age < 365:
@@ -87,7 +103,8 @@ class Flower(Plant):
 
 
 class Tree(Plant):
-    def __init__(self, name, starting_height, starting_age, trunk_diameter: float):
+    def __init__(self, name, starting_height, starting_age,
+                 trunk_diameter: float):
         super().__init__(name, starting_height, starting_age)
         self.trunk_diameter: float = float(trunk_diameter)
         self.is_produce_shade: bool = False
@@ -106,7 +123,8 @@ class Tree(Plant):
         if self.is_produce_shade:
             print(f"[asking the {self._name} to produce shade]")
             print(
-                f"Tree {self._name} now produce a shade of {self._height}cm long and {self.trunk_diameter}cm wide"
+                f"Tree {self._name} now produce a shade of {self._height}cm"
+                f" long and {self.trunk_diameter}cm wide"
             )
             self.stats.shade_count += 1
 
@@ -146,7 +164,7 @@ class Seed(Flower):
         super().__init__(name, starting_height, starting_age, color)
         self.seed_count = 0
 
-    def bloom(self):
+    def bloom(self) -> None:
         super().bloom()
 
         if self.is_bloom:
@@ -155,10 +173,10 @@ class Seed(Flower):
     def grow(self) -> None:
         self._height += 30
 
-    def age(self):
+    def age(self) -> None:
         self._age += 20
 
-    def show(self):
+    def show(self) -> None:
         super().show()
         print(f"Seeds: {self.seed_count}")
 
@@ -169,7 +187,8 @@ def statistics(plant: Plant) -> None:
 
 
 def writer(
-    flower: Flower, tree: Tree, vegetable: Vegetable, seed: Seed, anonymous: Plant
+    flower: Flower, tree: Tree, vegetable: Vegetable, seed: Seed,
+    anonymous: Plant
 ):
     print("=== Garden statistic ===")
     print("=== Check year-old")
@@ -207,8 +226,10 @@ def writer(
 
 
 def main() -> None:
-    flower = Flower(name="Rose", starting_height=15, starting_age=10, color="red")
-    tree = Tree(name="Oak", starting_height=200, starting_age=365, trunk_diameter=5)
+    flower = Flower(name="Rose", starting_height=15,
+                    starting_age=10, color="red")
+    tree = Tree(name="Oak", starting_height=200,
+                starting_age=365, trunk_diameter=5)
     vegetable = Vegetable(
         name="Tomato",
         starting_height=5,
@@ -219,8 +240,10 @@ def main() -> None:
     seed = Seed("Sunflower", 80, 45, "yellow")
     anonymous = Plant.create_anonymus()
     writer(
-        flower=flower, tree=tree, vegetable=vegetable, seed=seed, anonymous=anonymous
+        flower=flower, tree=tree, vegetable=vegetable, seed=seed,
+        anonymous=anonymous
     )
+
 
 if __name__ == "__main__":
     main()
