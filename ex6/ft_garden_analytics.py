@@ -11,9 +11,11 @@
 #                                                                             #
 # *************************************************************************** #
 
+
 class Plant:
-    def __init__(self, name: str, starting_height: float,
-                 starting_age: int) -> None:
+    def __init__(
+        self, name: str, starting_height: float, starting_age: int
+    ) -> None:
         self._name = name
         self._height = float(starting_height)
         self._age = starting_age
@@ -82,7 +84,9 @@ class Plant:
 
 
 class Flower(Plant):
-    def __init__(self, name, starting_height, starting_age, color: str):
+    def __init__(
+        self, name: str, starting_height: float, starting_age: int, color: str
+    ) -> None:
         super().__init__(name, starting_height, starting_age)
         self.color = color
         self.is_bloom = False
@@ -103,8 +107,13 @@ class Flower(Plant):
 
 
 class Tree(Plant):
-    def __init__(self, name, starting_height, starting_age,
-                 trunk_diameter: float):
+    def __init__(
+        self,
+        name: str,
+        starting_height: float,
+        starting_age: int,
+        trunk_diameter: float,
+    ):
         super().__init__(name, starting_height, starting_age)
         self.trunk_diameter: float = float(trunk_diameter)
         self.is_produce_shade: bool = False
@@ -136,9 +145,9 @@ class Tree(Plant):
 class Vegetable(Plant):
     def __init__(
         self,
-        name,
-        starting_height,
-        starting_age,
+        name: str,
+        starting_height: float,
+        starting_age: int,
         harvest_season: str,
         nutritional_value: int,
     ):
@@ -160,7 +169,9 @@ class Vegetable(Plant):
 
 
 class Seed(Flower):
-    def __init__(self, name, starting_height, starting_age, color):
+    def __init__(
+        self, name: str, starting_height: float, starting_age: int, color: str
+    ):
         super().__init__(name, starting_height, starting_age, color)
         self.seed_count = 0
 
@@ -187,9 +198,12 @@ def statistics(plant: Plant) -> None:
 
 
 def writer(
-    flower: Flower, tree: Tree, vegetable: Vegetable, seed: Seed,
-    anonymous: Plant
-):
+    flower: Flower,
+    tree: Tree,
+    vegetable: Vegetable,
+    seed: Seed,
+    anonymous: Plant,
+) -> None:
     print("=== Garden statistic ===")
     print("=== Check year-old")
     Plant.is_older_than_a_year(30)
@@ -226,10 +240,12 @@ def writer(
 
 
 def main() -> None:
-    flower = Flower(name="Rose", starting_height=15,
-                    starting_age=10, color="red")
-    tree = Tree(name="Oak", starting_height=200,
-                starting_age=365, trunk_diameter=5)
+    flower = Flower(
+        name="Rose", starting_height=15, starting_age=10, color="red"
+    )
+    tree = Tree(
+        name="Oak", starting_height=200, starting_age=365, trunk_diameter=5
+    )
     vegetable = Vegetable(
         name="Tomato",
         starting_height=5,
@@ -240,8 +256,11 @@ def main() -> None:
     seed = Seed("Sunflower", 80, 45, "yellow")
     anonymous = Plant.create_anonymus()
     writer(
-        flower=flower, tree=tree, vegetable=vegetable, seed=seed,
-        anonymous=anonymous
+        flower=flower,
+        tree=tree,
+        vegetable=vegetable,
+        seed=seed,
+        anonymous=anonymous,
     )
 
 
